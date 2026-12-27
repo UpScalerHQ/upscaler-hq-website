@@ -445,8 +445,24 @@
     .reveal { opacity: 1; transform: none; transition: none; }
   }
 </style>
+<!-- Meta Pixel: UpScaler HQ Biz Data -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2045446869671405');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2045446869671405&ev=PageView&noscript=1"/></noscript>
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -488,7 +504,15 @@
 
     <!-- GHL survey: "Landing Page Questionnaire (Start Here)". Edit the questions in GHL, not here. -->
     <div class="survey-wrap reveal" id="surveyWrap">
-      <iframe src="https://link.upscalerhq.com/widget/survey/jFXaGjQsNcKD1NFY0urO" class="survey-iframe" scrolling="no" id="jFXaGjQsNcKD1NFY0urO" title="Landing Page Questionnaire (Start Here)"></iframe>
+      <iframe data-src="https://link.upscalerhq.com/widget/survey/jFXaGjQsNcKD1NFY0urO" class="survey-iframe" scrolling="no" id="jFXaGjQsNcKD1NFY0urO" title="Landing Page Questionnaire (Start Here)"></iframe>
+      <script>
+        /* One ID per lead. The pixel and GHL both send it, so Meta counts the pair as one lead. */
+        window.uhqEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
+        (function() {
+          var f = document.getElementById('jFXaGjQsNcKD1NFY0urO');
+          f.src = f.dataset.src + '?meta_event_id=' + encodeURIComponent(window.uhqEventId);
+        })();
+      </script>
     </div>
 
     <!-- Calendar appears after the questionnaire is submitted -->
@@ -499,7 +523,7 @@
         <p class="section-sub">Pick a slot for your free 45-minute strategy call. No pressure and no pitch deck, just a straight conversation about growing your business.</p>
       </div>
       <div class="booking-widget-wrap">
-        <iframe data-src="https://link.upscalerhq.com/widget/booking/V3kgsojQo0kgy1vPbMYT" class="booking-iframe" scrolling="no" id="12hWZCCXZfHKWOj8EPqe_1781276165968"></iframe>
+        <iframe data-src="https://link.upscalerhq.com/widget/booking/w5gJ1h4WyWlkJCnD0Pl4" class="booking-iframe" scrolling="no" id="w5gJ1h4WyWlkJCnD0Pl4_landing" title="Eugene 1-On-1 Strategy Session"></iframe>
         <script src="https://link.upscalerhq.com/js/form_embed.js" type="text/javascript"></script>
       </div>
     </div>
@@ -700,6 +724,11 @@
       try { contact = JSON.parse(m[2]); } catch (err) { return; }
       if (!contact || !contact.email) return;
       done = true;
+      if (window.fbq) fbq('track', 'Lead', {}, { eventID: window.uhqEventId });
+      /* Tells the pre-call page this visitor came through the funnel, so it can record the booking.
+         Lasts 2 hours. */
+      var root = /(^|\.)upscalerhq\.com$/.test(location.hostname) ? '; domain=.upscalerhq.com' : '';
+      document.cookie = 'uhq_booking=' + window.uhqEventId.replace('lead_', 'schedule_') + '; path=/; max-age=7200; SameSite=Lax; Secure' + root;
       openCalendar(contact);
     });
   })();
